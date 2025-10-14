@@ -1,0 +1,39 @@
+/**
+ * Marlin 3D Printer Firmware
+ * Copyright (c) 2021 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
+ *
+ * Based on Sprinter and grbl.
+ * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ */
+#pragma once
+
+#define BOARD_INFO_NAME "FYSETC SPIDER V22"
+#define DEFAULT_MACHINE_NAME BOARD_INFO_NAME
+
+#define TEMP_3_PIN                          PC3
+#define TEMP_4_PIN                          PB1
+#define TEMP_BED_PIN                        PB0
+
+// STELLAMOVE
+#define FAN_PIN                             PA13  // Model Cooling
+#define FAN1_PIN                            PA14  // Hotend Cooling
+
+// #define ONE_W_CMD_PIN                       PA2   // share with Y_MAX_PIN old버전
+#define ONE_W_CMD_PIN                       PA0   // share with Z_MIN_PIN // stellamove PA0상용버전용코드 현재사용 //pa2핀에서 스파이더 3.0버전 사용을 위해 pa0로 머티리얼 센서를 대체 사용하는 버전용
+#define SEC_MATERIAL_S_PIN                  PA1   // share with X_MAX_PIN, FIL_RUNOUT_PIN
+
+#include "pins_FYSETC_SPIDER.h"

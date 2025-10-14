@@ -1,0 +1,170 @@
+/**
+ * Marlin 3D Printer Firmware
+ * Copyright (c) 2021 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
+ *
+ * Based on Sprinter and grbl.
+ * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ */
+#pragma once
+
+#ifndef BOARD_INFO_NAME
+  #define BOARD_INFO_NAME "FYSETC SPIDER"
+#endif
+#ifndef DEFAULT_MACHINE_NAME
+  #define DEFAULT_MACHINE_NAME BOARD_INFO_NAME
+#endif
+
+//
+// EEPROM Emulation
+//
+#if NO_EEPROM_SELECTED
+  #undef NO_EEPROM_SELECTED
+  //#define FLASH_EEPROM_EMULATION
+  //#define SRAM_EEPROM_EMULATION
+  #define I2C_EEPROM
+#endif
+
+#if ENABLED(I2C_EEPROM)
+  #define MARLIN_EEPROM_SIZE              0x1000  // 4K
+#endif
+
+//
+// Steppers
+//
+// STELLAMOVE
+// E1 -> Z3
+// E2 -> Z4
+// E3 -> Z2
+
+#ifdef STM_3TO8_STEPPER_CHG
+  #define X2_STEP_PIN                         PD14  // PD12 // stellamove change drive ic port 3->8
+  #define X2_DIR_PIN                          PD13  // PC4
+  #define X2_ENABLE_PIN                       PD15  // PE8
+  #define X2_CS_PIN                           PD10 // PA15
+#else
+  // #define X2_STEP_PIN                         PE1  // PD12 // stellamove change drive ic port 3->8
+  // #define X2_DIR_PIN                          PE0  // PC4
+  // #define X2_ENABLE_PIN                       PC5  // PE8
+  // #define X2_CS_PIN                           PD11 // PA15
+#endif
+
+
+
+#define Z2_STEP_PIN                         PD12 // PE1   // E4_STEP
+#define Z2_DIR_PIN                          PC4  // PE0   // E4_DIR
+#define Z2_ENABLE_PIN                       PE8  // PC5   // E4_EN
+#define Z2_CS_PIN                           PA15 // PD11  // E4_CS
+
+//
+// Heaters / Fans
+//
+// STELLAMOVE
+#define HEATER_0_PIN                        PB15
+#define HEATER_1_PIN                        PC8
+#define HEATER_2_PIN                        PB4  // PB3 Temporary for broken heatbed FET
+#define HEATER_BED_PIN                      PB3  // PB4 Temporary for broken heatbed FET
+
+//
+// Steppers
+//
+#define X_ENABLE_PIN                        PE9
+
+//
+// Servos
+// Z_MAX_PIN only works in input mode
+//
+#define SERVO0_PIN                          PA2
+
+// STELLAMOVE
+#if HAS_TMC_UART
+  #define X_SERIAL_TX_PIN                    PE7
+  #define X_SERIAL_RX_PIN        X_SERIAL_TX_PIN
+
+#ifdef STM_3TO8_STEPPER_CHG
+  #define X2_SERIAL_TX_PIN                  PD10 // PA15 // stellamove change drive ic port 3->8
+  #define X2_SERIAL_RX_PIN      X2_SERIAL_TX_PIN
+  #define Z_SERIAL_TX_PIN                   PD11 // stellamove change drive ic port 3->8
+  #define Z_SERIAL_RX_PIN        Z_SERIAL_TX_PIN
+#else 
+  // #define X2_SERIAL_TX_PIN                  PD11 // PA15 // stellamove change drive ic port 3->8
+  // #define X2_SERIAL_RX_PIN      X2_SERIAL_TX_PIN
+  #define Z_SERIAL_TX_PIN                   PD10 // stellamove change drive ic port 3->8
+  #define Z_SERIAL_RX_PIN        Z_SERIAL_TX_PIN  
+#endif
+
+  #define Y_SERIAL_TX_PIN                   PE15 //-1 // servo42d PE15
+  #define Y_SERIAL_RX_PIN        Y_SERIAL_TX_PIN
+
+  #define Z2_SERIAL_TX_PIN                  PA15 // PD11
+  #define Z2_SERIAL_RX_PIN      Z2_SERIAL_TX_PIN
+
+  #define E0_SERIAL_TX_PIN                  PD7
+  #define E0_SERIAL_RX_PIN      E0_SERIAL_TX_PIN
+
+  #define E1_SERIAL_TX_PIN                  PC14 // by stellamove for am_motor
+  #define E1_SERIAL_RX_PIN      E1_SERIAL_TX_PIN
+
+  #define E2_SERIAL_TX_PIN                  PC15
+  #define E2_SERIAL_RX_PIN      E2_SERIAL_TX_PIN
+
+// material provider 모터를 8번 소켓에 추가함, i축 사용.  am_motor
+  // #define I_STEP_PIN  PE2   // 예제: E1 소켓의 STEP 핀
+  // #define I_DIR_PIN   PE4   // 예제: E1 소켓의 DIR 핀
+  // #define I_ENABLE_PIN PE6  // 예제: E1 소켓의 ENABLE 핀
+  #define I_SERIAL_TX_PIN    PD11  // TMC2209의 CS 핀 (SPI 모드인 경우)
+  #define I_SERIAL_RX_PIN    I_SERIAL_TX_PIN  
+
+  // // 추가 모터 (E5 또는 M8 소켓) // material provider 모터를 8번 소켓에 추가함 am_motor
+  // #define E4_STEP_PIN    PE2
+  // #define E4_DIR_PIN     PE4
+  // #define E4_ENABLE_PIN  PE6
+  // #define E4_SERIAL_TX_PIN                  PD11
+  // #define E4_SERIAL_RX_PIN      E1_SERIAL_TX_PIN
+  // #define AM_SERIAL_TX_PIN  PD11// TX와 RX를 동일한 핀으로 설정
+  // #define AM_SERIAL_RX_PIN  AM_SERIAL_TX_PIN// TX 핀을 RX로도 사용
+  // #define M5_STEP_PIN     PE2
+  // #define M5_DIR_PIN      PE4
+  // #define M5_ENABLE_PIN   PE6
+  // #define M5_UART_TX_PIN  PB10  // TMC2209 UART TX
+  // #define M5_UART_RX_PIN  PB11  // TMC2209 UART RX  
+
+
+
+
+#endif
+
+//
+// Software SPI pins for TMC2130 stepper drivers
+//
+#define TMC_USE_SW_SPI
+#if ENABLED(TMC_USE_SW_SPI)
+  #ifndef TMC_SW_MOSI
+    #define TMC_SW_MOSI                     PE14
+  #endif
+  #ifndef TMC_SW_MISO
+    #define TMC_SW_MISO                     PE13
+  #endif
+  #ifndef TMC_SW_SCK
+    #define TMC_SW_SCK                      PE12
+  #endif
+#endif
+
+#if HOTENDS > 3 || E_STEPPERS > 3
+  #error "FYSETC SPIDER supports up to 3 hotends / E steppers."
+#else
+  #include "pins_FYSETC_S6.h"
+#endif
